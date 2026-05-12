@@ -1,4 +1,4 @@
-# NoiseRater
+# NoiseRater: Meta-Learned Noise Valuation for Diffusion Model Training
 
 Meta-learning framework for learning optimal noise selection in diffusion model training. Instead of using random Gaussian noise, a learned noise rater scores candidate noises and selects the best one per training sample, improving diffusion model convergence.
 
