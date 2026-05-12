@@ -1,0 +1,35 @@
+dataset:
+  dataset_name: imagefolder
+  data_path: ../data/imagenet/train
+  image_size: 256
+  num_classes: 1000
+  vae: mse
+model:
+  dit_model_name: DiT-S/2
+  noise_rater_model_name: DiTRater_t_nox0
+diffusion:
+  num_noise_samples: 4
+  num_outer_noise_samples: 4
+  diffusion_steps: 1000
+  timestep_min_frac: 0.0
+  timestep_max_frac: 1.0
+training:
+  batch_size: 32
+  inner_lr: 0.05
+  outer_lr: 0.0001
+  meta_steps: 2000
+  inner_steps: 5
+  meta_refresh_steps: 4
+  sync_fast_to_inner: true
+  save_inner_model: false
+  num_inner_models: 1
+  device: cuda
+  use_ddp: true
+logging:
+  run_name: rater
+  output_dir: experiments/rater_dit_s2_400k_ablation/DiTRater_t_nox0
+  save_checkpoint: true
+  log: true
+  dit_init_checkpoint_pool:
+  - experiments/dit_s2/dit_s2_400k/checkpoints/0400000.pt
+  seed: 0

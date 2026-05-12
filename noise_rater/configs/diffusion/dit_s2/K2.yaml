@@ -1,0 +1,32 @@
+dataset:
+  dataset_name: imagefolder
+  data_path: ../data/imagenet/train
+  image_size: 256
+  num_classes: 1000
+  vae: mse
+model:
+  dit_model_name: DiT-S/2
+  dit_learn_sigma: true
+noise_rater:
+  noise_rater_model_name: DiTRater_tc
+  noise_rater_checkpoint: experiments/rater_dit_s2_400k/rater/noise_rater.pt
+  num_noise_samples: 2
+diffusion:
+  diffusion_steps: 1000
+training:
+  batch_size: 256
+  dit_lr: 0.0001
+  dit_total_steps: 80000
+  dit_ema_decay: 0.9999
+  dit_log_every: 100
+  dit_ckpt_every: 20000
+  device: cuda
+  use_ddp: true
+logging:
+  run_name: dit
+  output_dir: experiments/rater_dit_s2_400k/dit_k2
+  log: true
+  dit_init_checkpoint: experiments/dit_s2/dit_s2_400k/checkpoints/0400000.pt
+  dit_init_resume_opt: true
+  dit_resume_checkpoint: null
+  seed: 0

@@ -1,0 +1,33 @@
+experiments:
+  experiment_dirs:
+    - noise_rater/experiments/rater_dit_s2_400k/dit_k8/dit
+  steps:
+    - 80000
+    - 60000
+    - 40000
+    - 20000
+
+model:
+  model: DiT-S/2
+  image_size: 256
+  num_classes: 1000
+  vae: mse
+  learn_sigma: true
+
+fid:
+  run_fid: true
+  num_fid_samples: 50000
+  cfg_scale: 1.0
+  sampler: ddim
+  eta: 0.0
+  num_sampling_steps: 250
+  per_proc_batch_size: 32
+  nproc_per_node: 1
+  global_seed: 0
+  ref_images_dir: data/imagenet/val_256_cropped
+
+output:
+  output_base_dir: analysis/results/rater_dit_s2_400k/dit_k8
+  cleanup_samples: true
+  skip_existing: true
+  device: cuda
